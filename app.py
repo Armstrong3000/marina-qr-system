@@ -1,19 +1,22 @@
-from flask import Flask, request, jsonify
-import cv2
-import numpy as np
+from flask import Flask, request, jsonify # ייבוא כלים נחוצים מספריית פלאסק
 
-app = Flask(__name__)
+import cv2 # ייבוא ספרייה לזיהוי ועיבוד תמונות של קוד קיו-אר
 
-# רשימת הסירות המאושרות
+import numpy as np # ייבוא ספרייה ליצירת נתוני תמונה לפענוח בהמשך 
+
+app = Flask(__name__) #יצירת אפליקציית שרת
+
+# מילון המכיל את מזהי הסירות ואת ההרשאות שלהן(מורשית או לא מורשית)
 approved_boats = {
     "BOAT_001": True,
     "BOAT_002": False,
     "BOAT_003": True
 }
 
+# הגדרת קוד הבית של השרת
 @app.route("/")
 def home():
-    return "Marina QR Server is running!"
+    return "Marina QR Server is running!" # החזרת הודעה למשתמש כדיי להראות שהשרת עובד
 
 @app.route("/scan", methods=["POST"])
 def scan_qr():
