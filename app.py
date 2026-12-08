@@ -1,4 +1,4 @@
-from flask import Flask, request, jsonify # ייבוא כלים נחוצים מספריית פלאסק
+from flask import Flask, request, jsonify, render_template # ייבוא כלים נחוצים מספריית פלאסק
 
 import cv2 # ייבוא ספרייה לזיהוי ועיבוד תמונות של קוד קיו-אר
 
@@ -16,8 +16,13 @@ approved_boats = {
 # הגדרת קוד הבית של השרת
 @app.route("/")
 def home():
-    return "Marina QR Server is running!" # החזרת הודעה למשתמש כדיי להראות שהשרת עובד
 
+    # הצגת טופס ריק עם ערכי ברירת מחדל להודעות
+    return render_template(
+    "index.html",
+    submitted=False,
+    error_message=None
+    )
 @app.route("/scan", methods=["POST"])
 def scan_qr():
 
